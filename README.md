@@ -12,6 +12,7 @@ Dibangun dengan Flutter, memakai kamera perangkat untuk membaca struk belanja
 ![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-40%20passing-brightgreen)
 ![Ads](https://img.shields.io/badge/ads-AdMob%20(test)-EA4335?logo=googleads&logoColor=white)
+[![Unduh APK](https://img.shields.io/badge/unduh-APK%20v1.0.0-3DDC84?logo=android&logoColor=white)](https://github.com/TantraSy/split-the-bill/releases/latest)
 
 ## Fitur
 
