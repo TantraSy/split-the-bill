@@ -1,40 +1,90 @@
-# Patungan — Split The Bill
+# Split the Bill
 
-Aplikasi Flutter untuk menghitung patungan tagihan: satu orang menalangi, sisanya
-tinggal transfer. Mendukung input manual maupun scan struk (OCR di perangkat).
+Aplikasi Android untuk menghitung patungan tagihan secara adil. Satu orang
+menalangi, sisanya cukup membayar sesuai pesanan masing-masing — lengkap dengan
+pajak, biaya layanan, diskon, ongkir, dan pembulatan.
 
-## Status implementasi
+Dibangun dengan Flutter, memakai kamera perangkat untuk membaca struk belanja
+(OCR di perangkat), serta model bisnis freemium dengan iklan dan paket Premium.
 
-| Fitur | Status | Catatan |
-| --- | --- | --- |
-| Hitung patungan, pajak, layanan, diskon, ongkir, pembulatan | Selesai | Total per orang selalu sama persis dengan total tagihan |
-| Scan struk (OCR) | Selesai | Google ML Kit, diproses di perangkat |
-| Riwayat lokal | Selesai | `shared_preferences`, maksimal 100 entri |
-| Login Google | Selesai | Firebase Auth + Google Sign-In native |
-| Sinkronisasi riwayat cloud | Selesai | Firestore, termasuk penghapusan (tombstone) |
-| Iklan interstitial | Selesai | AdMob **test ID**, sekali per tagihan, dilewati Premium |
-| Batas 8 menu + paywall | Selesai | Pengguna Gratis |
-| Premium: bebas iklan, share/salin, menu tanpa batas | Selesai | Status Premium masih lokal (mode dev) |
-| Pembelian langganan (Play Billing) | Simulasi | Belum tersambung RevenueCat/Play Console |
-| Harga paket | Statis | Rp5.000 / Rp13.000 / Rp18.000 di aplikasi |
-| Premium lintas perangkat | Belum | Membutuhkan RevenueCat |
+![Flutter](https://img.shields.io/badge/Flutter-3.47-02569B?logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-3.13-0175C2?logo=dart&logoColor=white)
+![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-40%20passing-brightgreen)
+![Ads](https://img.shields.io/badge/ads-AdMob%20(test)-EA4335?logo=googleads&logoColor=white)
 
-Catatan demo:
+## Fitur
 
-- Iklan memakai **unit uji resmi AdMob**, jadi muncul di build debug maupun
-  build release. Ganti `ca-app-pub-3940256099942544/1033173712` dengan unit
-  produksi sebelum rilis.
-- Untuk build demo yang bisa memperagakan paket Premium, jalankan:
+- **Patungan proporsional** — pajak, service, dan diskon dibagi sesuai subtotal
+  tiap orang; ongkir dibagi rata; sisa pembulatan ditanggung penalang sehingga
+  jumlah semua orang selalu sama persis dengan total tagihan.
+- **Porsi dibagi bersama** — satu menu bisa dinikmati beberapa orang, dengan
+  metode *largest remainder* agar jumlah bagian tetap tepat.
+- **Scan struk (OCR)** — foto struk lewat kamera atau galeri, teks dibaca
+  Google ML Kit **di perangkat** (tanpa upload foto, tetap jalan offline), lalu
+  diurai menjadi daftar menu.
+- **Riwayat & draft** — tagihan tersimpan lokal; draft yang belum selesai bisa
+  dilanjutkan.
+- **Login Google & sinkronisasi** — riwayat dicadangkan ke Cloud Firestore,
+  termasuk penghapusan yang konsisten lewat *tombstone*.
+- **Freemium** — paket Gratis dibatasi 8 baris menu, satu iklan interstitial per
+  tagihan, dan tombol bagikan/salin terkunci. Paket Premium membuka semuanya.
 
-  ```bash
-  flutter build apk --release --dart-define=ALLOW_LOCAL_PREMIUM=true
-  ```
+## Alur aplikasi
 
-  Tanpa flag tersebut, pembelian dan tombol **Premium (dev)** hanya aktif di
-  build debug.
-- Iklan butuh akses ke domain Google Ads. Private DNS seperti AdGuard DNS
-  memblokirnya, sehingga iklan gagal dimuat (aplikasi tetap berjalan normal).
-- Login dan sinkronisasi membutuhkan internet.
+```mermaid
+flowchart LR
+    A[Beranda] --> B[Peserta]
+    B --> C[Pajak & biaya]
+    C --> D[Hasil]
+    A -. scan struk .-> E[ML Kit OCR]
+    E --> B
+    C -. pengguna Gratis .-> F[AdMob interstitial]
+    D --> G[Bagikan / salin<br/>khusus Premium]
+```
+
+## Teknologi
+
+| Kebutuhan | Teknologi |
+| --- | --- |
+| Framework | Flutter 3.47 / Dart 3.13 |
+| Kamera & galeri | `image_picker` |
+| OCR | `google_mlkit_text_recognition` (script Latin) |
+| Iklan | `google_mobile_ads` (interstitial) |
+| Login | Firebase Auth + Google Sign-In native |
+| Database | Cloud Firestore + `shared_preferences` |
+| Berbagi hasil | `share_plus` |
+| Platform | Android, `minSdk` 24 |
+
+## Tantangan teknis dan penyelesaiannya
+
+**1. Hasil OCR terpecah antar blok.**
+ML Kit tidak selalu mengembalikan nama menu dan harga dalam satu baris. Baris
+disusun ulang berdasarkan koordinat: dikelompokkan per posisi vertikal (toleransi
+60% tinggi huruf), lalu diurutkan horizontal. Tanpa ini, harga sering tertukar
+dengan menu di atasnya.
+
+**2. Format struk tidak seragam.**
+Parser menangani `INDOMIE 5x @ 3.100 15.500`, harga satuan `@`, nomor urut di
+depan nama, serta membedakan header seperti `TOTAL ITEM` / `SUBTOTAL` agar tidak
+dianggap menu. Diskon, voucher, pajak, dan service dikenali baik dalam persen
+maupun nominal.
+
+**3. Pembulatan rupiah.**
+Pembagian proporsional menghasilkan pecahan. Alokasi memakai *largest remainder*
+dan sisa pembulatan dibebankan ke penalang, sehingga total per orang tidak pernah
+meleset satu rupiah pun.
+
+**4. Penghapusan riwayat yang tetap terhapus.**
+Menghapus entri lokal saja membuat data kembali muncul saat sinkronisasi.
+Solusinya: penghapusan dicatat sebagai *tombstone* di `users/{uid}/deleted/{id}`,
+lalu penyaringan dilakukan saat menggabungkan data lokal dan cloud.
+
+**5. Iklan tidak boleh merusak alur.**
+Interstitial dimuat di latar belakang dan dibatasi satu kali per tagihan
+(`Set<String>` berisi id tagihan). Kalau iklan gagal dimuat — jaringan lambat,
+stok kosong, atau DNS memblokir domain Google Ads — aplikasi tetap lanjut ke
+halaman hasil.
 
 ## Menjalankan
 
@@ -46,14 +96,10 @@ flutter run
 Sebelum menjalankan, salin `google-services.json` milik project Firebase Anda ke
 `android/app/`. Berkas itu tidak disertakan di repositori publik ini.
 
-Persyaratan:
+Persyaratan: Flutter 3.x, Android 7.0 (SDK 24) atau lebih baru. OCR hanya
+tersedia di Android/iOS; di desktop atau web tombol scan menampilkan pesan gagal.
 
-- Flutter 3.x (proyek ini dikembangkan dengan Flutter 3.47 / Dart 3.13).
-- Android `minSdk` 24 (bawaan Flutter saat ini, sudah memenuhi syarat ML Kit).
-- Scan struk memakai Google ML Kit yang hanya tersedia di **Android dan iOS**.
-  Di desktop/web tombol scan tetap muncul, tetapi akan menampilkan pesan gagal.
-
-## Membangun APK
+### Membangun APK
 
 ```bash
 # Build demo: Premium (dev) aktif dan iklan uji tampil
@@ -62,168 +108,62 @@ flutter build apk --release --dart-define=ALLOW_LOCAL_PREMIUM=true
 
 Hasilnya `build/app/outputs/flutter-apk/app-release.apk`.
 
-Minifikasi R8 dimatikan pada build type release (`android/app/build.gradle.kts`)
-karena R8 memangkas kelas Room/WorkManager milik Firebase sehingga aplikasi
-crash saat dibuka. Ukuran APK menjadi sekitar 93 MB. Sebelum rilis ke Play
-Store, nyalakan kembali `isMinifyEnabled`, lengkapi
+Minifikasi R8 dimatikan pada build type release karena R8 memangkas kelas
+Room/WorkManager milik Firebase sehingga aplikasi crash saat dibuka. Sebelum
+rilis ke Play Store, nyalakan kembali `isMinifyEnabled`, lengkapi
 `android/app/proguard-rules.pro`, lalu uji ulang di perangkat.
 
-## Alur
+## Pengujian
 
-1. **Beranda** — mulai hitungan manual atau scan struk. Draft yang belum selesai
-   muncul sebagai kartu "Lanjutkan patungan" dan dipulihkan saat aplikasi dibuka.
-2. **Peserta** (`lib/participants.dart`) — tambah peserta, pilih penalang, catat
-   pesanan, bagi porsi dari baris struk, dan bagi satu porsi ke beberapa orang.
-   Paket Gratis dibatasi 8 baris menu per tagihan; struk yang lebih dari 8 item
-   tetap diimpor, tetapi harus dikurangi sampai 8 sebelum lanjut.
-3. **Pajak & biaya** (`lib/tax.dart`) — pajak %, service %, diskon Rp, ongkir Rp.
-   Nominal pajak/layanan yang terbaca dari struk dipakai persis. Sebelum lanjut
-   ke Hasil, pengguna Gratis melihat satu iklan interstitial per tagihan.
-4. **Hasil** (`lib/result.dart`) — total per orang, tandai lunas, bagikan lewat
-   share sheet, atau salin ringkasan. Share dan salin khusus Premium.
-5. **Riwayat** — tersimpan lokal lewat `shared_preferences` (maksimal 100 entri)
-   dan dicadangkan ke Firestore setelah login Google.
-6. **Profil** — status akun dan paket, login Google, sinkronisasi riwayat,
-   paywall, pulihkan pembelian, serta pengaturan. Pembelian asli masih
-   placeholder sampai RevenueCat dan Google Play Billing tersambung.
+```bash
+flutter analyze   # tidak ada temuan
+flutter test      # 40 tes lulus
+```
 
-## Paket & monetisasi
+Cakupan: perhitungan pembagian dan pembulatan, parser struk (10+ variasi format),
+batas paket Gratis, penguncian fitur berbagi, serta *widget test* alur utama
+(Beranda → Peserta → Pajak → Hasil, paywall, dan iklan).
+
+## Paket dan monetisasi
 
 | Paket | Harga | Isi |
 | --- | --- | --- |
-| Gratis | Rp0 | Semua fitur inti, maksimal 8 menu per tagihan, ada iklan, share/salin terkunci |
-| Bulanan | Rp5.000 | Menu tanpa batas, bebas iklan, share/salin, sinkron riwayat |
-| Tahunan | Rp13.000 | Sama seperti bulanan, lebih hemat |
-| Lifetime | Rp18.000 | Sama seperti bulanan, sekali bayar |
+| Gratis | Rp0 | Fitur inti, maksimal 8 baris menu, satu iklan per tagihan, bagikan/salin terkunci |
+| Bulanan | Rp5.000 | Menu tanpa batas, bebas iklan, bagikan & salin |
+| Tahunan | Rp13.000 | Sama, lebih hemat |
+| Lifetime | Rp18.000 | Sama, sekali bayar |
 
-Phase A saat ini berisi fondasi lokal:
+Status saat ini, supaya tidak menyesatkan:
 
-- `PremiumController` (`lib/premium.dart`) sebagai sumber status paket dan batas
-  menu. Di build debug, status Premium bisa diaktifkan dari tab **Profil** →
-  **Mode pengembangan**.
-- `PaywallScreen` (`lib/paywall.dart`) menampilkan tiga paket. Pembelian masih
-  lokal di debug dan belum memakai Google Play Billing.
-- `AdController` (`lib/ads.dart`) mengatur frekuensi iklan satu kali per tagihan
-  dan memakai **interstitial test AdMob**. ID test yang dipakai:
-  - App ID: `ca-app-pub-3940256099942544~3347511713` (di `AndroidManifest.xml`).
-  - Interstitial: `ca-app-pub-3940256099942544/1033173712` (di `lib/ads.dart`).
-  Ganti keduanya dengan ID produksi sebelum rilis.
-- `AuthController` (`lib/auth.dart`) sudah memakai Firebase Auth + Google
-  Sign-In. Riwayat disinkronkan ke Firestore lewat `lib/cloud_history.dart`.
-  RevenueCat dan AdMob akan disambungkan pada phase berikutnya.
+- Iklan memakai **unit uji resmi AdMob**, bukan iklan produksi.
+- Pembelian Premium masih **simulasi lokal**; belum tersambung Google Play
+  Billing maupun RevenueCat. Status Premium kembali ke Gratis saat aplikasi
+  ditutup.
+- Harga ditulis statis di aplikasi, belum diambil dari Play Store.
 
-## Menyiapkan layanan produksi
+## Batasan dan rencana
 
-Urutan yang disarankan:
+- Menyambungkan Google Play Billing lewat RevenueCat agar entitlement melekat
+  pada akun dan berlaku lintas perangkat.
+- Mengganti unit iklan uji dengan unit produksi, menyalakan kembali R8 dengan
+  keep rules yang benar, lalu merilis ke Play Store.
+- Menambah dukungan format struk lain dan pengujian di lebih banyak perangkat.
 
-1. **Google Play Console** — daftar akun, buat aplikasi dengan package
-   `com.tansur.patungan`, aktifkan Play App Signing, lalu buat produk:
-   - `premium_monthly` — langganan bulanan, Rp5.000.
-   - `premium_yearly` — langganan tahunan, Rp13.000.
-   - `premium_lifetime` — produk one-time, Rp18.000.
-   Tambahkan license tester untuk pengujian pembelian.
-2. **Firebase** — buat project, tambahkan Android app dengan package
-   `com.tansur.patungan` dan SHA-1/SHA-256, letakkan `google-services.json` di
-   `android/app/`, aktifkan Google Sign-In dan Firestore, lalu pasang aturan
-   Firestore di bawah. Jangan commit service account JSON.
-3. **RevenueCat** — hubungkan project ke Google Play, impor produk, buat
-   entitlement `premium` dan offering `default`, lalu simpan API key.
-4. **AdMob** — buat app dan unit interstitial. Mulai dengan test ID, lalu ganti
-   ke ID produksi setelah akun disetujui.
-5. **Kebijakan** — siapkan privacy policy, terms, dan alur hapus akun. Play
-   mewajibkan data safety form dan kebijakan untuk aplikasi yang memakai iklan
-   serta menyimpan data pengguna.
-
-Pembelian digital di Google Play wajib memakai Google Play Billing. Produk
-lifetime sebaiknya berupa one-time product, bukan subscription. Harga yang
-ditampilkan di aplikasi nanti diambil dari RevenueCat/Play agar sesuai pajak
-dan mata uang setempat.
-
-Aturan Firestore minimal:
-
-```text
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /users/{uid}/{document=**} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
-    }
-  }
-}
-```
-
-## Aturan hitung
-
-- Semua nominal berupa `int` rupiah.
-- Pajak dan service dihitung dari `subtotal - diskon`, kecuali struk mencantumkan
-  nominal persis (maka nominal itu yang dipakai).
-- Diskon, pajak, dan service dibagi proporsional terhadap subtotal tiap orang.
-- Ongkir dibagi rata.
-- Sisa pembulatan ditanggung penalang agar jumlah semua orang = total tagihan.
-- Satu porsi bisa dibagi ke beberapa orang; pembagian memakai metode largest
-  remainder sehingga jumlah bagian tetap tepat sama dengan harga porsi.
-- Menghapus satu bagian dari porsi bersama akan menghapus seluruh porsi tersebut
-  dan mengembalikan porsinya ke daftar struk.
-
-## Struktur kode
-
-| File | Peran |
-| --- | --- |
-| `lib/main.dart` | Titik masuk, menyambungkan OCR dan penyimpanan riwayat |
-| `lib/controller.dart` | `BillController` — seluruh state dan aturan hitung |
-| `lib/models.dart` | Model data + format rupiah/tanggal |
-| `lib/home.dart` | Shell navigasi + beranda |
-| `lib/participants.dart` | Langkah 1: peserta, pesanan, pembagian struk |
-| `lib/tax.dart` | Langkah 2: pajak, service, diskon, ongkir |
-| `lib/result.dart` | Langkah 3: hasil, status lunas, share khusus Premium |
-| `lib/premium.dart` | Status paket, batas 8 menu, helper gating |
-| `lib/paywall.dart` | Layar tiga paket + dialog batas Gratis |
-| `lib/profile.dart` | Tab Profil: akun, paket, pengaturan, mode dev |
-| `lib/ads.dart` | Interstitial AdMob (test ID) sekali per tagihan + fallback placeholder |
-| `lib/auth.dart` | Login Google Firebase Auth + hapus akun |
-| `lib/cloud_history.dart` | Sinkronisasi riwayat lokal ↔ Firestore, termasuk penghapusan (tombstone) |
-| `lib/history.dart`, `lib/history_detail.dart` | Daftar dan detail riwayat |
-| `lib/history_prefs.dart` | Persistensi riwayat (JSON di shared_preferences) |
-| `lib/draft_store.dart` | Persistensi draft patungan yang belum selesai |
-| `lib/scan_flow.dart` | Alur kamera/galeri + pemanggilan OCR |
-| `lib/ocr_service.dart` | ML Kit: gambar → baris teks terurut |
-| `lib/receipt_rows.dart` | Parser baris struk (murni, bisa dites tanpa plugin) |
-| `lib/split_engine.dart` | Alokasi proporsional tanpa selisih pembulatan |
-| `lib/theme.dart`, `lib/widgets.dart` | Tema dan komponen UI |
-
-## Pemeriksaan
-
-```bash
-flutter analyze
-flutter test
-```
-
-Menguji Phase A di build debug:
-
-1. Buka tab **Profil** → **Mode pengembangan** → aktifkan **Premium (dev)**.
-2. Matikan lagi untuk menguji batas 8 menu, iklan placeholder, dan share yang
-   terkunci.
-3. Scan struk dengan lebih dari 8 baris, lalu kurangi sampai 8 untuk membuka
-   tombol Lanjut. Iklan hanya muncul sekali per tagihan; tombol reset ada di
-   Mode pengembangan.
-4. Harga dan pembelian masih lokal. Jangan menganggap ini sebagai pembelian
-   produksi sampai RevenueCat dan Google Play Billing tersambung.
-
-## Isi repositori
+## Struktur proyek
 
 | Path | Isi |
 | --- | --- |
-| `lib/` | Kode aplikasi |
+| `lib/` | Kode aplikasi (24 berkas) |
+| `lib/controller.dart` | State dan aturan hitung tagihan |
+| `lib/split_engine.dart` | Alokasi proporsional tanpa selisih pembulatan |
+| `lib/scan_flow.dart`, `lib/ocr_service.dart`, `lib/receipt_rows.dart` | Alur kamera, OCR, dan parser struk |
+| `lib/premium.dart`, `lib/paywall.dart`, `lib/ads.dart`, `lib/result.dart` | Monetisasi dan pembatasan paket |
+| `lib/auth.dart`, `lib/cloud_history.dart` | Login Google dan sinkronisasi Firestore |
 | `test/` | 40 unit test dan widget test |
 | `android/` | Konfigurasi Android (tanpa `google-services.json`) |
-| `docs/` | Laporan tugas (`LAPORAN.docx`) dan skrip pembuatnya |
 | `firestore.rules`, `firebase.json` | Aturan dan konfigurasi Firestore |
 
-`android/app/google-services.json` tidak disertakan karena repositori ini
-publik. Salin berkas tersebut dari Firebase Console (Project settings → Your
-apps → Android) ke `android/app/` sebelum menjalankan aplikasi. Tanpa berkas
-itu Gradle akan gagal dengan pesan *File google-services.json is missing*.
-
+`android/app/google-services.json` tidak disertakan karena repositori ini publik.
 Berkas tersebut bukan kredensial rahasia menurut Google, tetapi API key di
-dalamnya tetap sebaiknya dibatasi (Android app restriction + SHA-1) di Google
-Cloud Console. Jangan pernah mengunggah service account JSON.
+dalamnya sebaiknya dibatasi (Android app restriction + SHA-1) di Google Cloud
+Console. Jangan pernah mengunggah service account JSON.
