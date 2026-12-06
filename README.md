@@ -43,6 +43,9 @@ flutter pub get
 flutter run
 ```
 
+Sebelum menjalankan, salin `google-services.json` milik project Firebase Anda ke
+`android/app/`. Berkas itu tidak disertakan di repositori publik ini.
+
 Persyaratan:
 
 - Flutter 3.x (proyek ini dikembangkan dengan Flutter 3.47 / Dart 3.13).
@@ -212,11 +215,15 @@ Menguji Phase A di build debug:
 | --- | --- |
 | `lib/` | Kode aplikasi |
 | `test/` | 40 unit test dan widget test |
-| `android/` | Konfigurasi Android, termasuk `google-services.json` |
+| `android/` | Konfigurasi Android (tanpa `google-services.json`) |
 | `docs/` | Laporan tugas (`LAPORAN.docx`) dan skrip pembuatnya |
 | `firestore.rules`, `firebase.json` | Aturan dan konfigurasi Firestore |
 
-`android/app/google-services.json` ikut disertakan agar proyek bisa dibangun
-langsung. Berkas ini bukan kredensial rahasia, tetapi API key di dalamnya
-sebaiknya dibatasi (Android app restriction + SHA-1) di Google Cloud Console.
-Jangan pernah mengunggah service account JSON.
+`android/app/google-services.json` tidak disertakan karena repositori ini
+publik. Salin berkas tersebut dari Firebase Console (Project settings → Your
+apps → Android) ke `android/app/` sebelum menjalankan aplikasi. Tanpa berkas
+itu Gradle akan gagal dengan pesan *File google-services.json is missing*.
+
+Berkas tersebut bukan kredensial rahasia menurut Google, tetapi API key di
+dalamnya tetap sebaiknya dibatasi (Android app restriction + SHA-1) di Google
+Cloud Console. Jangan pernah mengunggah service account JSON.
