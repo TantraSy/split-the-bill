@@ -109,6 +109,16 @@ flutter build apk --release --dart-define=ALLOW_LOCAL_PREMIUM=true
 
 Hasilnya `build/app/outputs/flutter-apk/app-release.apk`.
 
+Build release ditandatangani dengan keystore di `android/app/release-keystore.jks`
+dan kredensial di `android/key.properties`. Keduanya tidak ikut di repositori.
+Tanpa berkas tersebut, Gradle otomatis memakai debug key.
+
+Ikon peluncur dan banner toko dibuat ulang lewat:
+
+```bash
+python tool/generate_icons.py
+```
+
 Minifikasi R8 dimatikan pada build type release karena R8 memangkas kelas
 Room/WorkManager milik Firebase sehingga aplikasi crash saat dibuka. Sebelum
 rilis ke Play Store, nyalakan kembali `isMinifyEnabled`, lengkapi
@@ -161,6 +171,9 @@ Status saat ini, supaya tidak menyesatkan:
 | `lib/premium.dart`, `lib/paywall.dart`, `lib/ads.dart`, `lib/result.dart` | Monetisasi dan pembatasan paket |
 | `lib/auth.dart`, `lib/cloud_history.dart` | Login Google dan sinkronisasi Firestore |
 | `test/` | 40 unit test dan widget test |
+| `tool/generate_icons.py` | Pembuat ikon peluncur dan banner toko |
+| `store/` | Berkas untuk listing toko (ikon, banner, teks) |
+| `docs/privacy.html` | Kebijakan privasi (dipublikasikan lewat GitHub Pages) |
 | `android/` | Konfigurasi Android (tanpa `google-services.json`) |
 | `firestore.rules`, `firebase.json` | Aturan dan konfigurasi Firestore |
 

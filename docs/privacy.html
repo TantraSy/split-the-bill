@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebijakan Privasi — Split the Bill</title>
+<style>
+  :root { --teal:#0f766e; --emerald:#10b981; --ink:#12211f; --muted:#5b6b68; --line:#e3ecea; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink); line-height: 1.65; background: #f7faf9;
+  }
+  header {
+    background: linear-gradient(135deg, var(--teal), var(--emerald));
+    color: #fff; padding: 44px 24px 38px;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  header h1 { margin: 0 0 6px; font-size: 30px; letter-spacing: -0.02em; }
+  header p { margin: 0; opacity: .9; font-size: 15px; }
+  main { background: #fff; margin: -18px auto 48px; border-radius: 18px; padding: 32px 28px;
+         box-shadow: 0 10px 30px rgba(15,118,110,.08); position: relative; }
+  h2 { font-size: 19px; margin: 30px 0 8px; color: var(--teal); }
+  h2:first-child { margin-top: 0; }
+  p, li { font-size: 15.5px; }
+  ul { padding-left: 20px; }
+  li { margin: 4px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14.5px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #f2f8f6; font-weight: 600; }
+  .note { background: #f2f8f6; border-left: 4px solid var(--emerald); padding: 12px 16px;
+          border-radius: 8px; font-size: 14.5px; margin: 16px 0; }
+  a { color: var(--teal); }
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding-bottom: 32px; }
+  code { background: #f2f8f6; padding: 1px 5px; border-radius: 4px; font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Kebijakan Privasi</h1>
+    <p>Split the Bill — aplikasi patungan tagihan untuk Android</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <p><strong>Terakhir diperbarui:</strong> 7 Desember 2026</p>
+
+  <p>Kebijakan ini menjelaskan data apa yang diproses aplikasi <strong>Split the Bill</strong>
+  (<code>com.tansur.patungan</code>), untuk apa data itu dipakai, dan bagaimana Anda
+  mengendalikannya.</p>
+
+  <div class="note">
+    Ringkasnya: aplikasi ini tidak menjual data Anda, tidak memiliki server sendiri,
+    dan foto struk tidak pernah dikirim ke mana pun.
+  </div>
+
+  <h2>1. Data yang diproses</h2>
+  <table>
+    <tr><th>Data</th><th>Kapan</th><th>Tujuan</th><th>Disimpan di</th></tr>
+    <tr>
+      <td>Nama, alamat email, foto profil Google</td>
+      <td>Saat Anda memilih masuk dengan Google</td>
+      <td>Menampilkan identitas akun dan menyinkronkan riwayat</td>
+      <td>Firebase Authentication</td>
+    </tr>
+    <tr>
+      <td>Riwayat tagihan (nama peserta, menu, nominal)</td>
+      <td>Saat Anda menyimpan tagihan</td>
+      <td>Membuka kembali tagihan dan mencadangkannya antar perangkat</td>
+      <td>Perangkat Anda, dan Cloud Firestore bila login</td>
+    </tr>
+    <tr>
+      <td>Foto struk</td>
+      <td>Saat Anda memindai struk</td>
+      <td>Membaca teks struk</td>
+      <td><strong>Hanya di perangkat.</strong> Tidak diunggah.</td>
+    </tr>
+    <tr>
+      <td>Pengenal perangkat dan interaksi iklan</td>
+      <td>Saat iklan ditampilkan</td>
+      <td>Menampilkan iklan melalui Google AdMob</td>
+      <td>Google (lihat kebijakan Google)</td>
+    </tr>
+    <tr>
+      <td>Status paket (Gratis/Premium)</td>
+      <td>Selama aplikasi berjalan</td>
+      <td>Membuka fitur Premium</td>
+      <td>Memori aplikasi</td>
+    </tr>
+  </table>
+
+  <h2>2. Pemrosesan foto struk</h2>
+  <p>Pembacaan struk memakai <strong>Google ML Kit</strong> yang berjalan sepenuhnya
+  di perangkat Anda. Foto struk tidak dikirim ke server kami maupun pihak ketiga,
+  dan tidak disimpan setelah teksnya selesai dibaca. Karena itu fitur ini tetap
+  berfungsi tanpa koneksi internet.</p>
+
+  <h2>3. Iklan</h2>
+  <p>Paket Gratis menampilkan iklan interstitial dari <strong>Google AdMob</strong>.
+  Google dapat memproses pengenal perangkat untuk keperluan penayangan dan
+  pengukuran iklan sesuai kebijakan privasi Google.</p>
+  <p>Versi yang beredar saat ini menggunakan <strong>unit iklan uji resmi Google</strong>,
+  sehingga tidak ada penargetan iklan komersial yang dilakukan.</p>
+
+  <h2>4. Layanan pihak ketiga</h2>
+  <ul>
+    <li>Firebase Authentication dan Cloud Firestore (Google) — login dan sinkronisasi riwayat.</li>
+    <li>Google ML Kit — pembacaan teks struk di perangkat.</li>
+    <li>Google AdMob — penayangan iklan.</li>
+    <li>Google Play Services — komponen dasar Android.</li>
+  </ul>
+  <p>Masing-masing tunduk pada kebijakan privasi Google:
+  <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.</p>
+
+  <h2>5. Dasar pemrosesan dan penyimpanan</h2>
+  <p>Data hanya diproses untuk menjalankan fungsi yang Anda minta: menghitung
+  tagihan, menyimpan riwayat, dan menampilkan iklan pada paket Gratis. Riwayat
+  disimpan sampai Anda menghapusnya. Data cloud dihapus ketika Anda memilih
+  <em>Hapus akun</em> di dalam aplikasi.</p>
+
+  <h2>6. Hak Anda</h2>
+  <ul>
+    <li>Menghapus satu entri riwayat kapan saja dari tab Riwayat.</li>
+    <li>Menghapus akun beserta seluruh data cloud lewat Profil → Hapus akun.</li>
+    <li>Memakai aplikasi tanpa login; data tetap tersimpan di perangkat.</li>
+    <li>Meminta penjelasan atau penghapusan data lewat kontak di bawah.</li>
+  </ul>
+
+  <h2>7. Keamanan</h2>
+  <p>Data cloud dibatasi per akun: aturan Firestore hanya mengizinkan pengguna
+  membaca dan menulis data miliknya sendiri. Komunikasi memakai HTTPS. Meski
+  demikian, tidak ada sistem yang sepenuhnya bebas risiko.</p>
+
+  <h2>8. Anak-anak</h2>
+  <p>Aplikasi ini tidak ditujukan untuk anak di bawah 13 tahun dan tidak
+  mengumpulkan data anak secara sengaja.</p>
+
+  <h2>9. Perubahan kebijakan</h2>
+  <p>Perubahan akan diperbarui di halaman ini beserta tanggalnya. Penggunaan
+  aplikasi setelah perubahan berarti Anda menyetujui kebijakan yang berlaku.</p>
+
+  <h2>10. Kontak</h2>
+  <p>Pertanyaan tentang privasi:
+  <a href="mailto:sy.tantrau@gmail.com">sy.tantrau@gmail.com</a></p>
+</main>
+
+<footer>Split the Bill · com.tansur.patungan</footer>
+</body>
+</html>
