@@ -160,6 +160,13 @@ Status saat ini, supaya tidak menyesatkan:
   keep rules yang benar, lalu merilis ke Play Store.
 - Menambah dukungan format struk lain dan pengujian di lebih banyak perangkat.
 
+## Privasi
+
+Kebijakan privasi: <https://tantrasy.github.io/split-the-bill/privacy.html>
+
+Aplikasi tidak menjual data, tidak memiliki server sendiri, dan foto struk
+tidak pernah diunggah — pembacaan teks berjalan di perangkat.
+
 ## Struktur proyek
 
 | Path | Isi |
