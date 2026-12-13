@@ -43,3 +43,9 @@ Thumbs.db
 
 # Artefak rilis lokal (APK dibagikan lewat GitHub Releases)
 dist/
+
+# Laporan tugas (artefak akademik, tidak dipublikasikan)
+report/
+
+# Tangkapan layar kerja (dipakai untuk listing toko, bukan bagian kode)
+docs/screenshots/

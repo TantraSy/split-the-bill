@@ -12,7 +12,36 @@ Dibangun dengan Flutter, memakai kamera perangkat untuk membaca struk belanja
 ![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-40%20passing-brightgreen)
 ![Ads](https://img.shields.io/badge/ads-AdMob%20(test)-EA4335?logo=googleads&logoColor=white)
-[![Unduh APK](https://img.shields.io/badge/unduh-APK%20v1.0.0-3DDC84?logo=android&logoColor=white)](https://github.com/TantraSy/split-the-bill/releases/latest)
+[![Unduh APK](https://img.shields.io/badge/unduh-APK%20v1.0.2-3DDC84?logo=android&logoColor=white)](https://github.com/TantraSy/split-the-bill/releases/latest)
+[![APKPure](https://img.shields.io/badge/APKPure-Split%20the%20Bill-10B981?logo=android&logoColor=white)](https://apkpure.com/split-the-bill/com.tansur.patungan)
+
+## Unduh
+
+Aplikasi bisa dipasang langsung tanpa Play Store dan tanpa akun.
+
+| Sumber | Tautan |
+| --- | --- |
+| APKPure | <https://apkpure.com/split-the-bill/com.tansur.patungan> |
+| GitHub Release | [Unduh APK v1.0.2](https://github.com/TantraSy/split-the-bill/releases/latest) |
+
+| | |
+| --- | --- |
+| Versi terbaru | **1.0.2** (versionCode 3) |
+| Ukuran | 93,0 MB |
+| Android | 7.0 (API 24) atau lebih baru |
+| SHA-256 | `3EB32EF8B21B8F558977D473D7D26669F80C52D6B8B3C9645590C1186A67AC89` |
+| Tanda tangan | sertifikat release `SHA-1 30:A9:78:F4:...:33:06` |
+
+**Cara memasang**
+
+1. Unduh berkas APK dari salah satu tautan di atas.
+2. Buka berkasnya. Android akan meminta izin *instal dari sumber tidak dikenal* —
+   izinkan untuk aplikasi browser atau pengelola berkas yang Anda pakai.
+3. Setelah terpasang, buka **Split the Bill**.
+
+> Versi ini adalah versi demonstrasi. Iklan memakai unit uji resmi AdMob, dan
+> pembelian Premium belum tersambung ke Google Play Billing, sehingga fitur
+> Premium belum dapat dibeli.
 
 ## Fitur
 
@@ -103,11 +132,19 @@ tersedia di Android/iOS; di desktop atau web tombol scan menampilkan pesan gagal
 ### Membangun APK
 
 ```bash
-# Build demo: Premium (dev) aktif dan iklan uji tampil
-flutter build apk --release --dart-define=ALLOW_LOCAL_PREMIUM=true
+# Build rilis resmi — inilah yang diunggah ke APKPure dan GitHub Releases
+flutter build apk --release
 ```
 
 Hasilnya `build/app/outputs/flutter-apk/app-release.apk`.
+
+Untuk keperluan demo atau pengujian saja, tersedia flag yang mengaktifkan
+aktivasi Premium lokal di build release. **Jangan dipakai untuk build yang
+dibagikan ke pengguna**, karena siapa pun bisa membuka Premium tanpa membayar:
+
+```bash
+flutter build apk --release --dart-define=ALLOW_LOCAL_PREMIUM=true
+```
 
 Build release ditandatangani dengan keystore di `android/app/release-keystore.jks`
 dan kredensial di `android/key.properties`. Keduanya tidak ikut di repositori.
@@ -147,10 +184,19 @@ batas paket Gratis, penguncian fitur berbagi, serta *widget test* alur utama
 Status saat ini, supaya tidak menyesatkan:
 
 - Iklan memakai **unit uji resmi AdMob**, bukan iklan produksi.
-- Pembelian Premium masih **simulasi lokal**; belum tersambung Google Play
-  Billing maupun RevenueCat. Status Premium kembali ke Gratis saat aplikasi
-  ditutup.
+- Pembelian Premium **belum aktif**. Tombol paket hanya menampilkan pesan bahwa
+  Google Play Billing dan RevenueCat belum dikonfigurasi; tidak ada cara
+  mengaktifkan Premium pada build publik.
 - Harga ditulis statis di aplikasi, belum diambil dari Play Store.
+
+## Riwayat versi
+
+| Versi | Catatan |
+| --- | --- |
+| 1.0.2 | Mode pengembangan dihapus dari build rilis; Premium tidak lagi bisa diaktifkan gratis. versionCode 3. |
+| 1.0.1 | Rilis pertama: APK bertanda tangan release, ikon baru, kebijakan privasi, publikasi APKPure. |
+
+Rincian tiap rilis: <https://github.com/TantraSy/split-the-bill/releases>
 
 ## Batasan dan rencana
 

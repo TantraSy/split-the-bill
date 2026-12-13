@@ -9,12 +9,12 @@ memakai alamat email lain.
 | --- | --- |
 | Nama aplikasi | Split the Bill |
 | Nama paket | `com.tansur.patungan` |
-| Versi | 1.0.1 |
-| Version code | 2 |
+| Versi | 1.0.2 |
+| Version code | 3 |
 | Kategori | Finance (atau Tools bila Finance tidak tersedia) |
 | Rating konten | Everyone / 3+ |
 | Bahasa | Indonesia |
-| Ukuran APK | 93,1 MB |
+| Ukuran APK | 93,0 MB |
 | Berisi iklan | Ya (AdMob) |
 | Pembelian dalam aplikasi | Tidak ada transaksi nyata |
 | Harga | Gratis |
@@ -83,9 +83,10 @@ resmi AdMob, dan pembelian Premium masih berupa simulasi di dalam aplikasi
 
 ## APK yang diunggah
 
-`dist/SplitTheBill-1.0.1.apk`
+`dist/SplitTheBill-1.0.2.apk`
 
 - SHA-1 sertifikat: `30:A9:78:F4:85:C4:20:C5:AA:09:54:E7:39:2A:D8:27:31:25:33:06`
-- SHA-256 berkas: `430EF0E1E7D8B10F54FAD611AAE53EAD023A3120259CC7D0917617ACA9563E34`
+- SHA-256 berkas: `3EB32EF8B21B8F558977D473D7D26669F80C52D6B8B3C9645590C1186A67AC89`
+- SHA-1 berkas: `7a0f2ddd2d72d18658aebb3eb3958c4cac70c428`
 
 Jangan unggah APK debug (`app-debug.apk`) — APKPure bisa menolaknya.
