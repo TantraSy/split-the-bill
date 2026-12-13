@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split the Bill — patungan tagihan tanpa selisih</title>
+<meta name="description" content="Aplikasi Android untuk membagi tagihan patungan secara adil, lengkap dengan pembacaan struk di perangkat.">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --teal:#0f766e; --emerald:#10b981; --ink:#12211f; --muted:#5b6b68; --line:#e3ecea; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #f7faf9; color: var(--ink); line-height: 1.6;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+  header {
+    background: linear-gradient(135deg, var(--teal), var(--emerald));
+    color: #fff; padding: 56px 0 64px; text-align: center;
+  }
+  header img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 12px 30px rgba(0,0,0,.18); }
+  header h1 { margin: 18px 0 6px; font-size: 30px; letter-spacing: -.02em; }
+  header p { margin: 0; opacity: .92; font-size: 16px; }
+  main { margin-top: -28px; }
+  .card {
+    background: #fff; border-radius: 18px; padding: 28px;
+    box-shadow: 0 12px 32px rgba(15,118,110,.10);
+  }
+  .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 22px; }
+  a.btn {
+    flex: 1 1 180px; text-align: center; text-decoration: none;
+    padding: 13px 18px; border-radius: 12px; font-weight: 600; font-size: 15px;
+  }
+  a.primary { background: linear-gradient(135deg, var(--teal), var(--emerald)); color: #fff; }
+  a.secondary { background: #eef7f4; color: #0b4a45; border: 1px solid #cfe6df; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 8px 0 20px; }
+  td { padding: 9px 4px; border-bottom: 1px solid var(--line); }
+  td:first-child { color: var(--muted); width: 34%; }
+  h2 { font-size: 17px; margin: 26px 0 8px; color: var(--teal); }
+  h2:first-of-type { margin-top: 0; }
+  ol, ul { padding-left: 20px; margin: 6px 0 0; }
+  li { margin: 4px 0; font-size: 15px; }
+  .note { background: #f2f8f6; border-left: 4px solid var(--emerald); border-radius: 8px;
+          padding: 12px 14px; font-size: 14px; margin: 18px 0 0; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 30px 0 40px; }
+  footer a { color: var(--teal); }
+  code { background: #f0f5f3; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; word-break: break-all; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <img src="icon.png" alt="Ikon Split the Bill">
+    <h1>Split the Bill</h1>
+    <p>Patungan adil, sampai rupiah terakhir.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="card">
+    <div class="buttons">
+      <a class="btn primary" href="https://github.com/TantraSy/split-the-bill/releases/latest">Unduh APK</a>
+      <a class="btn secondary" href="https://apkpure.com/split-the-bill/com.tansur.patungan">Lihat di APKPure</a>
+    </div>
+
+    <table>
+      <tr><td>Versi</td><td>1.0.2</td></tr>
+      <tr><td>Ukuran</td><td>93,0 MB</td></tr>
+      <tr><td>Android</td><td>7.0 (API 24) atau lebih baru</td></tr>
+      <tr><td>Harga</td><td>Gratis</td></tr>
+      <tr><td>Kebijakan privasi</td><td><a href="privacy.html">Baca di sini</a></td></tr>
+    </table>
+
+    <h2>Cara memasang</h2>
+    <ol>
+      <li>Unduh berkas APK.</li>
+      <li>Buka berkasnya, lalu izinkan <em>instal dari sumber tidak dikenal</em> untuk aplikasi browser atau pengelola berkas yang Anda pakai.</li>
+      <li>Setelah terpasang, buka <strong>Split the Bill</strong>.</li>
+    </ol>
+
+    <h2>Yang bisa dilakukan</h2>
+    <ul>
+      <li>Membagi pajak, biaya layanan, dan diskon sesuai pesanan tiap orang.</li>
+      <li>Membaca struk belanja lewat kamera — prosesnya di perangkat, foto tidak diunggah.</li>
+      <li>Menyimpan riwayat, melanjutkan draft, dan membagikan ringkasan pembayaran.</li>
+    </ul>
+
+    <p class="note">
+      Versi ini adalah versi demonstrasi: iklan memakai unit uji resmi AdMob, dan
+      pembelian Premium belum tersambung ke Google Play Billing sehingga fitur
+      Premium belum dapat dibeli.
+    </p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Split the Bill · <code>com.tansur.patungan</code><br>
+    <a href="https://github.com/TantraSy/split-the-bill">Kode sumber</a> ·
+    <a href="privacy.html">Kebijakan privasi</a>
+  </div>
+</footer>
+</body>
+</html>
